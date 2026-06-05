@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-global: #fafafa;        
+    --surface: #ffffff;          
+    --text-main: #111111;        
+    --text-muted: #666666;       
+    --border-color: #e5e5e5;     
+    --border-focus: #111111;     
+    --easing-smooth: cubic-bezier(0.16, 1, 0.3, 1); 
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-global);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 1. THANH ĐIỀU HƯỚNG NAVBAR */
+.navbar {
+    background-color: var(--surface) !important;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.2rem 0;
+}
+.navbar-brand {
+    color: var(--text-main) !important;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+/* 2. HIỆU ỨNG XUẤT HIỆN KHI VỪA TẢI TRANG */
+.hero-section {
+    opacity: 0;
+    transform: translateY(15px);
+    animation: slideUp 0.8s var(--easing-smooth) forwards;
+}
+
+.main-card {
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: var(--surface);
+    padding: 2.5rem !important;
+    transition: all 0.5s var(--easing-smooth);
+    
+    opacity: 0;
+    transform: translateY(15px);
+    animation: slideUp 0.8s var(--easing-smooth) 0.15s forwards;
+}
+
+/* Hiệu ứng di chuột qua Card */
+.main-card:hover {
+    border-color: #cccccc;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.04);
+}
+
+/* 3. Ô NHẬP LIỆU */
+.form-control {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.2rem;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background-color: var(--surface);
+    transition: all 0.5s var(--easing-smooth);
+}
+.form-control:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.04);
+    outline: none;
+}
+
+/* 4. BUTTON */
+.btn-analyze {
+    background-color: var(--text-main);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--text-main);
+    transition: all 0.5s var(--easing-smooth);
+    letter-spacing: -0.01em;
+}
+.btn-analyze:hover {
+    background-color: #222222;
+    color: #ffffff;
+    transform: translateY(-2px); 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+.btn-analyze:active {
+    transform: translateY(0); 
+}
+.btn-analyze:disabled {
+    background-color: #e5e5e5;
+    border-color: #e5e5e5;
+    color: #999999;
+}
+
+/* 5. VÙNG KẾT QUẢ XUẤT HIỆN DIỄU HÀNH */
+#resultArea {
+    display: none;
+    animation: fadeInScale 0.6s var(--easing-smooth) forwards;
+}
+
+/*  ALERTS  */
+.alert.alert-success {
+    background-color: #ffffff !important;
+    border: 1px solid #111111 !important;
+    color: #111111 !important;
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.alert.alert-danger {
+    background-color: #111111 !important;
+    border: 1px solid #111111 !important;
+    color: #ffffff !important;
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+/* thanh tiến trình phần trăm nguy hiểm */
+.progress {
+    background-color: #eeeeee;
+    border-radius: 100px;
+    height: 6px !important; 
+    overflow: hidden;
+}
+.progress-bar {
+    background-color: #111111 !important; 
+    transition: width 1.2s var(--easing-smooth) !important; 
+}
+
+/* Loading quay */
+.spinner-border {
+    color: var(--text-main) !important;
+}
+.btn-analyze .spinner-border {
+    color: #ffffff !important;
+}
+
+/* 6. ĐỊNH NGHĨA CÁC CHUYỂN ĐỘNG NỀN MÓNG */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.97) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
