@@ -6,65 +6,166 @@
     <title>AI Phishing Detector - Hệ thống phát hiện Email lừa đảo</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg">
-        <div class="container">
-            <a class="navbar-brand" href="#">🛡️ AI.PHISHING_DETECTOR</a>
-        </div>
-    </nav>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="#">🛡️ AI.PHISHING_DETECTOR</a>
+                <span class="badge bg-dark text-white px-3 py-2" style="font-size: 0.75rem; border-radius: 100px;">Enterprise Ready</span>
+            </div>
+        </nav>
 
-    <div class="container my-5">
-        <div class="row justify-content-center">
+        <div class="hero-banner text-center">
+            <div class="container">
+                <h1 class="hero-title">Hệ Thống Phân Tích & Nhận Diện Email Lừa Đảo</h1>
+                <p class="hero-subtitle">Giải pháp ứng dụng trí tuệ nhân tạo nhằm phân tích ngữ cảnh, bảo vệ thông tin số và giảm thiểu rủi ro an ninh mạng cho người dùng.</p>
+            </div>
+        </div>
+
+        <div class="container mb-5 mt-4">
+    
+            <div class="row align-items-center mb-5 pb-5 border-bottom hero-section" style="animation-delay: 0.1s;">
+                
+                <div class="col-lg-6 mb-5 mb-lg-0 pe-lg-5">
+                    <h3 class="fw-bold text-dark mb-4">📊 Hiện trạng an ninh mạng toàn cầu</h3>
+                    <div class="row text-center g-4 mt-2">
+                        <div class="col-6 border-end border-bottom pb-4">
+                            <span class="d-block fw-bold text-dark" style="font-size: 3rem; line-height: 1;">91%</span>
+                            <span class="text-muted mt-2 d-block">Cuộc tấn công bắt đầu từ Email</span>
+                        </div>
+                        <div class="col-6 border-bottom pb-4">
+                            <span class="d-block fw-bold text-dark" style="font-size: 3rem; line-height: 1;">30s</span>
+                            <span class="text-muted mt-2 d-block">Có một đợt phát tán lừa đảo</span>
+                        </div>
+                        <div class="col-6 border-end pt-4">
+                            <span class="d-block fw-bold text-dark" style="font-size: 3rem; line-height: 1;">$4.4B</span>
+                            <span class="text-muted mt-2 d-block">Thiệt hại toàn cầu hằng năm</span>
+                        </div>
+                        <div class="col-6 pt-4">
+                            <span class="d-block fw-bold text-dark" style="font-size: 3rem; line-height: 1;">3.4B</span>
+                            <span class="text-muted mt-2 d-block">Email giả mạo mỗi ngày</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 ps-lg-4">
+                    <canvas id="statsBarChart" height="250"></canvas>
+                </div>
+                
+            </div>
+
+            <div class="row align-items-center mb-5 pb-4 hero-section" style="animation-delay: 0.2s;">
+                
+                <div class="col-lg-5 mb-5 mb-lg-0 text-center">
+                    <h4 class="fw-bold text-dark mb-4">Phân bổ các hình thức tấn công</h4>
+                    <div style="max-width: 320px; margin: 0 auto;">
+                        <canvas id="riskPieChart" height="320"></canvas>
+                    </div>
+                </div>
+                
+                <div class="col-lg-7 ps-lg-5">
+                    <h3 class="fw-bold text-dark mb-4">⚠️ Chi tiết các rủi ro nghiêm trọng</h3>
+                    <ul class="list-unstyled mb-0 mt-4">
+                        <li class="mb-4 pb-2">
+                            <div class="d-flex justify-content-between align-items-end mb-2">
+                                <strong class="text-dark fs-5">Tấn công chiếm quyền tài khoản (ATO)</strong>
+                                <span class="text-danger fw-bold fs-5">45%</span>
+                            </div>
+                            <p class="text-muted mb-3">Đánh cắp mật khẩu thông qua các trang đăng nhập giả mạo giống hệt Microsoft, Google, Facebook.</p>
+                            <div class="progress" style="height: 8px; border-radius: 10px;">
+                                <div class="progress-bar bg-danger" style="width: 45%"></div>
+                            </div>
+                        </li>
+                        <li class="mb-4 pb-2">
+                            <div class="d-flex justify-content-between align-items-end mb-2">
+                                <strong class="text-dark fs-5">Gian lận tài chính & Lừa đảo hóa đơn</strong>
+                                <span class="text-warning fw-bold fs-5">35%</span>
+                            </div>
+                            <p class="text-muted mb-3">Giả mạo đối tác hoặc ban giám đốc để yêu cầu chuyển tiền gấp hoặc thay đổi số tài khoản nhận tiền.</p>
+                            <div class="progress" style="height: 8px; border-radius: 10px;">
+                                <div class="progress-bar bg-warning" style="width: 35%"></div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="d-flex justify-content-between align-items-end mb-2">
+                                <strong class="text-dark fs-5">Cài đặt mã độc tống tiền (Ransomware)</strong>
+                                <span class="text-dark fw-bold fs-5">20%</span>
+                            </div>
+                            <p class="text-muted mb-3">Dụ dỗ người dùng tải file đính kèm hoặc click link độc hại để mã hóa toàn bộ dữ liệu máy tính.</p>
+                            <div class="progress" style="height: 8px; border-radius: 10px;">
+                                <div class="progress-bar bg-dark" style="width: 20%"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+
+            <div class="row justify-content-center mt-5 mb-5">
             
-            <div class="col-lg-8 text-center mb-5 hero-section">
-                <h1 class="fw-bold tracking-tight text-dark mb-3">Kiểm Tra Email Lừa Đảo Bằng AI</h1>
-                <p class="text-muted fs-5">Ứng dụng công nghệ học máy tối giản giúp nhận diện chính xác các mối đe dọa tiềm ẩn kỹ thuật số.</p>
+            <div class="col-12 text-center mb-4">
+                <h2 class="fw-bold text-dark">Kiểm Tra Mức Độ An Toàn Của Email</h2>
+                <p class="text-muted fs-5">Hệ thống AI sẽ quét các liên kết ẩn, lỗi ngữ pháp và dấu hiệu thao túng tâm lý.</p>
             </div>
 
             <div class="col-lg-8">
-                <div class="main-card mb-4">
-                    <form id="emailForm">
-                        <div class="mb-4">
-                            <label for="emailContent" class="form-label fw-semibold text-dark mb-2">Nội dung văn bản Email:</label>
-                            <textarea class="form-control" id="emailContent" rows="8" placeholder="Sao chép nội dung email đáng nghi và dán vào đây..." required></textarea>
-                        </div>
-                        <div class="d-grid">
-                            <button type="submit" class="btn btn-analyze btn-lg" id="btnSubmit">
-                                <span id="btnText">Phân Tích Nội Dung</span>
-                                <span id="btnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
-                            </button>
-                        </div>
-                    </form>
+                <div class="card border-0 shadow-lg rounded-4 mb-4" style="background: #ffffff; animation-delay: 0.3s;">
+                    <div class="card-body p-4 p-md-5">
+                        <form id="emailForm">
+                            <div class="mb-4">
+                                <label for="emailContent" class="form-label fw-bold text-dark mb-3 d-flex align-items-center" style="font-size: 1.1rem;">
+                                    <span class="fs-4 me-2">📥</span> Nhập hoặc dán nội dung Email cần kiểm tra:
+                                </label>
+                                <textarea 
+                                    class="form-control bg-light border-0 rounded-3 p-4 text-dark" 
+                                    id="emailContent" 
+                                    rows="7" 
+                                    placeholder="Sao chép toàn bộ văn bản của email đáng nghi (bao gồm cả tiêu đề, liên kết nếu có) và dán vào đây để AI phân tích..." 
+                                    style="resize: none; box-shadow: inset 0 2px 4px rgba(0,0,0,0.03); font-size: 1.05rem;" 
+                                    required></textarea>
+                            </div>
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-dark btn-lg rounded-pill py-3 fw-bold shadow-sm" id="btnSubmit" style="font-size: 1.15rem; transition: all 0.3s ease;">
+                                    <span id="btnText">Khởi Chạy Mô Hình Phân Tích</span>
+                                    <span id="btnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
 
-                <div id="resultArea" class="main-card">
-                    <h6 class="fw-bold text-uppercase tracking-wider text-muted mb-3" style="font-size: 0.75rem;">Phân tích hệ thống:</h6>
+                <div id="resultArea" class="card border-0 shadow-sm rounded-4 p-4 p-md-5 mt-4" style="display: none; background: #ffffff;">
+                    <h6 class="fw-bold text-uppercase tracking-wider text-muted mb-4" style="font-size: 0.85rem; letter-spacing: 1px;">Kết quả đánh giá từ AI Model:</h6>
                     
-                    <div id="resultAlert" class="alert d-flex align-items-center mb-4" role="alert">
+                    <div id="resultAlert" class="alert d-flex align-items-center mb-4 rounded-3 border-0 p-4" role="alert">
                         <div>
                             <strong id="resultStatus" class="fs-4 d-block mb-2"></strong>
-                            <span id="resultMessage" class="opacity-75"></span>
+                            <span id="resultMessage" style="line-height: 1.6;"></span>
                         </div>
                     </div>
                     
-                    <div class="pt-2">
+                    <div class="pt-2 mb-4">
                         <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted small">Chỉ số đe dọa thực tế:</span>
-                            <span id="dangerLabel" class="fw-bold small text-dark">0%</span>
+                            <span class="text-muted fw-semibold">Chỉ số đe dọa (Threat Score):</span>
+                            <span id="dangerLabel" class="fw-bold text-dark fs-5">0%</span>
                         </div>
-                        <div class="progress">
-                            <div id="dangerProgress" class="progress-bar" role="progressbar" style="width: 0%"></div>
+                        <div class="progress" style="height: 10px; border-radius: 10px; background-color: #f0f0f0;">
+                            <div id="dangerProgress" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
                         </div>
                     </div>
-                </div>
 
+                    <div id="adviceSection" class="border-top pt-4 mt-4">
+                        <h5 class="fw-bold text-dark mb-3">💡 Khuyến nghị hành động từ chuyên gia:</h5>
+                        <div id="adviceContent" class="text-muted" style="line-height: 1.7; font-size: 1.05rem;"></div>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
 
     <script>
         document.getElementById('emailForm').addEventListener('submit', async function(e) {
@@ -80,9 +181,13 @@
             const resultMessage = document.getElementById('resultMessage');
             const dangerLabel = document.getElementById('dangerLabel');
             const dangerProgress = document.getElementById('dangerProgress');
+            
+            // Gọi ra khu vực khuyến nghị
+            const adviceSection = document.getElementById('adviceSection');
+            const adviceContent = document.getElementById('adviceContent');
 
             btnSubmit.disabled = true;
-            btnText.innerText = "Đang xử lý dữ liệu...";
+            btnText.innerText = "Hệ thống AI đang quét ngữ cảnh...";
             btnSpinner.classList.remove('d-none');
             resultArea.style.display = "none"; 
 
@@ -96,20 +201,48 @@
                 const data = await response.json();
 
                 if (response.ok) {
-                    resultArea.style.display = "block"; // Kích hoạt hiển thị (CSS sẽ lo phần hiệu ứng mượt)
+                    resultArea.style.display = "block"; 
                     dangerLabel.innerText = data.danger_percent + "%";
                     dangerProgress.style.width = data.danger_percent + "%";
 
+                    // HIỂN THỊ khung khuyến nghị cho cả 2 trường hợp
+                    if (adviceSection) {
+                        adviceSection.style.display = "block";
+                    }
+
                     if (data.is_phishing) {
-                        // Tái tận dụng class Bootstrap nhưng CSS đã đổi thành Nền Đen - Chữ Trắng đẳng cấp
-                        resultAlert.className = "alert alert-danger d-flex align-items-center mb-3";
-                        resultStatus.innerText = "🚨 " + data.status;
-                        resultMessage.innerText = "Cảnh báo! Hệ thống phát hiện các dấu hiệu nghiêm trọng của một Email lừa đảo nhằm chiếm đoạt tài sản.";
+                        // ----------------------------------------------------
+                        // KỊCH BẢN EMAIL RỦI RO / LỪA ĐẢO
+                        // ----------------------------------------------------
+                        resultAlert.className = "alert alert-danger d-flex align-items-center mb-3 rounded-3 border-0 p-4";
+                        resultStatus.innerText = "🚨 CẢNH BÁO: " + data.status;
+                        resultMessage.innerText = "Mô hình phát hiện email này chứa các đặc trưng ngôn ngữ của hành vi lừa đảo kỹ thuật số (Phishing), thao túng tâm lý hoặc ép buộc thời gian.";
+                        
+                        // Đổi chữ từ màu trắng thành chữ tối/đỏ (text-danger, text-dark) để nhìn rõ trên nền trắng
+                        adviceContent.innerHTML = `
+                            <ul class="ps-3 mb-0">
+                                <li class="mb-2"><strong class="text-danger">TUYỆT ĐỐI KHÔNG</strong> nhấn vào bất kỳ liên kết (URL) hoặc tải xuống bất kỳ tệp đính kèm nào có trong email này.</li>
+                                <li class="mb-2"><strong class="text-danger">Không cung cấp</strong> thông tin cá nhân, mật khẩu OTP, mã pin thẻ ngân hàng hoặc thông tin nội bộ doanh nghiệp dưới mọi hình thức.</li>
+                                <li class="mb-2"><strong class="text-dark">Xác minh kênh phụ:</strong> Nếu email giả danh sếp hoặc ngân hàng, hãy gọi điện trực tiếp qua số điện thoại chính thức để xác thực lại thông tin.</li>
+                                <li><strong class="text-dark">Hành động:</strong> Đánh dấu email này là "Spam/Phishing" trên hộp thư của bạn và báo cáo cho bộ phận quản trị hệ thống (IT Security).</li>
+                            </ul>
+                        `;
                     } else {
-                        // Tái tận dụng class Bootstrap nhưng CSS đã đổi thành Viền Đen Tối Giản
-                        resultAlert.className = "alert alert-success d-flex align-items-center mb-3";
-                        resultStatus.innerText = "✓ " + data.status;
-                        resultMessage.innerText = "Nội dung an toàn. Hệ thống không ghi nhận bất kỳ hành vi bất thường nào.";
+                        // ----------------------------------------------------
+                        // KỊCH BẢN EMAIL AN TOÀN
+                        // ----------------------------------------------------
+                        resultAlert.className = "alert alert-success d-flex align-items-center mb-3 rounded-3 border-0 p-4";
+                        resultStatus.innerText = "✓ AN TOÀN: " + data.status;
+                        resultMessage.innerText = "Mô hình học máy không tìm thấy dấu hiệu cấu trúc bất thường hoặc từ khóa độc hại nguy hiểm trong nội dung email này.";
+                        
+                        // Sinh lời khuyên tương ứng cho Safe Email
+                        adviceContent.innerHTML = `
+                            <ul class="ps-3 mb-0">
+                                <li class="mb-2"><strong class="text-dark">Có thể phản hồi:</strong> Bạn có thể tương tác với email này một cách bình thường vì ngữ cảnh mang tính chất trao đổi thông tin chuẩn mực.</li>
+                                <li class="mb-2"><strong class="text-dark">Lưu ý nâng cao:</strong> Mặc dù văn bản an toàn, bạn vẫn nên kiểm tra kỹ địa chỉ người gửi (Domain) xem có bị sai lệch một vài ký tự so với thực tế hay không.</li>
+                                <li><strong class="text-dark">Thói quen tốt:</strong> Duy trì việc quét và kiểm tra các email lạ bằng công cụ AI trước khi thực hiện các yêu cầu liên quan đến tài sản hoặc thông tin mật.</li>
+                            </ul>
+                        `;
                     }
                 } else {
                     alert("Có lỗi xảy ra từ hệ thống: " + (data.error || "Lỗi không xác định"));
@@ -120,9 +253,66 @@
                 alert("Không thể kết nối đến Backend Flask Server. Vui lòng hãy chạy 'python app.py' trước!");
             } finally {
                 btnSubmit.disabled = false;
-                btnText.innerText = "Phân Tích Nội Dung";
+                btnText.innerText = "Khởi Chạy Mô Hình Phân Tích";
                 btnSpinner.classList.add('d-none');
             }
+        });
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Vẽ Bar Chart cho Hiện trạng
+            const ctxBar = document.getElementById('statsBarChart').getContext('2d');
+            new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: ['2021', '2022', '2023', '2024'],
+                    datasets: [{
+                        label: 'Tỷ lệ tấn công qua Email (%)',
+                        data: [75, 82, 88, 91],
+                        backgroundColor: '#111111', /* Tông đen tối giản */
+                        borderRadius: 6,
+                        barPercentage: 0.6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: true }
+                    },
+                    scales: {
+                        y: { 
+                            beginAtZero: true, 
+                            max: 100,
+                            grid: { borderDash: [5, 5] } 
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // 2. Vẽ Doughnut (Pie) Chart cho Phân bổ Rủi ro
+            const ctxPie = document.getElementById('riskPieChart').getContext('2d');
+            new Chart(ctxPie, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Chiếm quyền (ATO)', 'Gian lận tài chính', 'Ransomware'],
+                    datasets: [{
+                        data: [45, 35, 20],
+                        backgroundColor: ['#dc3545', '#ffc107', '#222222'], /* Đỏ, Vàng, Đen */
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    cutout: '75%', /* Tạo độ mỏng cho vòng tròn */
+                    plugins: {
+                        legend: { 
+                            position: 'bottom',
+                            labels: { padding: 20, usePointStyle: true }
+                        }
+                    }
+                }
+            });
         });
     </script>
 </body>

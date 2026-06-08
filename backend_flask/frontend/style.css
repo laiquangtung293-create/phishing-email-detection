@@ -161,3 +161,33 @@ body {
         transform: scale(1) translateY(0);
     }
 }
+
+/* 7. CHO BANNER TRANG CHỦ --- */
+.hero-banner {
+    /* Dải màu da (Peach/Nude Gradient) chạy ngang */
+    background: linear-gradient(135deg, #fff2ec 0%, #fcf8f7 50%, #fdfbfb 100%);
+    padding: 5rem 0 4rem 0;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--border-color);
+    
+    /* Hiệu ứng xuất hiện */
+    opacity: 0;
+    transform: translateY(10px);
+    animation: slideUp 0.8s var(--easing-smooth) forwards;
+}
+
+.hero-title {
+    font-weight: 800; /* Làm font chữ cực đậm để sang trọng hơn */
+    font-size: 2.75rem;
+    letter-spacing: -0.05em; /* Kéo các ký tự lại gần nhau - thủ thuật của Apple */
+    color: #111111;
+    margin-bottom: 1.25rem;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: #555555;
+    max-width: 750px;
+    line-height: 1.7;
+    margin: 0 auto; /* Căn giữa */
+}
